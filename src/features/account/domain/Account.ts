@@ -75,11 +75,30 @@ export function describeSubscription(account: Account, now = Date.now(), locale 
   const expired = sub?.status === 'expired' || (!!sub?.expiresAt && Date.parse(sub.expiresAt) <= now);
   const active = !!sub && !expired && (sub.status === 'active' || sub.status === 'trial');
   const remaining = active && sub.expiresAt ? daysRemaining(sub.expiresAt, now) : null;
+  const duration = remaining === null ? null : formatRemainingTime(remaining, locale);
   const title = !sub ? account.subscriptionState === 'none' ? 'No VPN subscription found' : 'Subscription unavailable'
     : sub.status === 'pending' ? 'Awaiting activation' : expired ? 'Subscription expired' : sub.status === 'inactive' ? 'Subscription inactive'
-    : remaining !== null ? `${remaining} days remaining` : sub.status === 'trial' ? 'Trial subscription' : 'Active subscription';
+    : duration ? `${duration.label} remaining` : sub.status === 'trial' ? 'Trial subscription' : 'Active subscription';
   const description = !sub ? account.subscriptionState === 'none' ? 'No VPN subscription.' : 'Couldn’t load your subscription.'
     : sub.status === 'pending' ? 'Your subscription is awaiting activation.' : expired ? 'Your VPN subscription has expired.' : !active ? 'Your subscription is inactive.'
     : date ? `Your ${sub.status === 'trial' ? 'trial ' : ''}VPN access expires on ${date}.` : 'No expiry date available.';
-  return { title, description, date, remaining, expired };
+  return { title, description, date, remaining, duration, expired };
+}
+
+function formatRemainingTime(days: number, locale: string) {
+  const daysPerYear = 365;
+  const unit = days >= daysPerYear ? 'year' : 'day';
+  const amount = unit === 'year' ? days / daysPerYear : days;
+  const formatter = new Intl.NumberFormat(locale, {
+    style: 'unit',
+    unit,
+    unitDisplay: 'long',
+    maximumFractionDigits: 1,
+  });
+  const parts = formatter.formatToParts(amount);
+  return {
+    label: parts.map(part => part.value).join(''),
+    value: parts.filter(part => part.type !== 'literal' && part.type !== 'unit').map(part => part.value).join(''),
+    unit: parts.find(part => part.type === 'unit')?.value ?? '',
+  };
 }

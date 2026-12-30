@@ -2,9 +2,29 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { accountCacheData, decodeAccount, describeSubscription, mergeAccount, subscriptionExpiring, type Account } from '../src/features/account/domain/Account.ts';
 import { HttpIdentityClient } from '../src/infrastructure/auth/HttpIdentityClient.ts';
+import { translate } from '../src/shared/i18n/translate.ts';
 const token = '42|' + 'a'.repeat(40);
 const dto = { account_id: '42', subscription_state: 'available', subscription: { id: 'real-subscription', status: 'active', expires_at: '2099-01-01T00:00:00Z' }, devices_state: 'available', devices: [{ id: '1', name: 'Real device name' }] };
 const reply = (data: unknown) => new Response(JSON.stringify({ data, meta: { api_version: 'v2' } }), { headers: { 'Content-Type': 'application/json' } });
+test('remaining VPN access uses localized years from 365 days and still shows the exact expiry', () => {
+  const now = Date.parse('2026-01-01T00:00:00Z');
+  for (const [days, english, danish] of [
+    [1, '1 day', '1 dag'],
+    [364, '364 days', '364 dage'],
+    [365, '1 year', '1 år'],
+    [700, '1.9 years', '1,9 år'],
+  ] as const) {
+    const expires_at = new Date(now + days * 86_400_000).toISOString().replace('.000Z', 'Z');
+    const account = decodeAccount({ ...dto, subscription: { ...dto.subscription, expires_at } }, '42');
+    const summary = describeSubscription(account, now);
+    const localized = describeSubscription(account, now, 'da-DK');
+    assert.equal(summary.duration?.label, english);
+    assert.equal(localized.duration?.label, danish);
+    assert.equal(summary.title, `${english} remaining`);
+    assert.equal(translate('da-DK', localized.title), `${danish} tilbage`);
+    assert.ok(summary.date && summary.description.includes(summary.date));
+  }
+});
 test('subscription warning starts at fourteen days, includes expiry and never invents missing expiry', () => {
   const now = Date.parse('2026-10-29T12:00:00Z');
   const account = decodeAccount(dto, '42');
