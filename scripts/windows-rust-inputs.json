@@ -14,8 +14,8 @@
       "sha256": "46da88c5724492c5f3a49a73ff1937e38cd6ad1dffd2f70433c36fa193b5f34e"
     },
     {
-      "path": "dist/assets/index-A9-Nk-lZ.js",
-      "sha256": "5f2caf71a90363cd599bac4fb6407fbc43779a6fdbd8d10e51b587c4ee214b1e"
+      "path": "dist/assets/index-CHyrKJmq.js",
+      "sha256": "d97e2bd3d8dd073f58caa88dd283f3c88cd2981118eb88d4e08152086f1debd4"
     },
     {
       "path": "dist/assets/index-cB2S1gZW.css",
@@ -31,7 +31,7 @@
     },
     {
       "path": "dist/index.html",
-      "sha256": "63ff0b7678232c900e5db65e7bba48064f1cf6f95b5a41a310ec55a563a66865"
+      "sha256": "521046d8b5d5a7cc629d12ed9ad206b86a14c2c8290ce0a5c85a292c3d9702da"
     },
     {
       "path": "crates/stellar-core/Cargo.toml",
