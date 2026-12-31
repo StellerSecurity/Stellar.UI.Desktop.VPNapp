@@ -1,0 +1,45 @@
+name: Reproduce reviewed esbuild with Go 1.26.12
+
+on:
+  push:
+    branches: ['stellar/esbuild-go-12612-reproduction']
+    paths:
+      - '.github/workflows/reproduce-esbuild-go-12612.yml'
+      - 'scripts/reproduce-esbuild-go-12612.py'
+      - 'native/esbuild-source-fork/go-12612-reproduction-plan.json'
+
+permissions: {}
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - name: Compare compiler outputs on a second operating system
+        env:
+          SOURCE_COMMIT: ${{ github.sha }}
+        shell: python
+        run: |
+          import hashlib, os, pathlib, re, subprocess, sys, tempfile, urllib.request
+
+          commit = os.environ['SOURCE_COMMIT']
+          if not re.fullmatch('[a-f0-9]{40}', commit):
+              raise ValueError('exact first-party commit required')
+          files = {
+              'scripts/reproduce-esbuild-go-12612.py': '92652f9df48b324595e16b7175bd0a886579224e9bd0896f4225c1078ea443f9',
+              'native/esbuild-source-fork/go-12612-reproduction-plan.json': 'ae841d6979659131efc9c34298e8c3608f1dee12533bfa9faa7b16dee7de121e',
+          }
+          with tempfile.TemporaryDirectory(prefix='stellar-esbuild-reproduction-run-') as name:
+              root = pathlib.Path(name)
+              for file, digest in files.items():
+                  url = f'https://raw.githubusercontent.com/StellerSecurity/Stellar.UI.Desktop.VPNapp/{commit}/{file}'
+                  with urllib.request.urlopen(url, timeout=30) as response:
+                      if response.geturl() != url or response.status != 200:
+                          raise ValueError('unexpected first-party response')
+                      data = response.read(32769)
+                  if len(data) > 32768 or hashlib.sha256(data).hexdigest() != digest:
+                      raise ValueError('first-party reproduction input drift')
+                  (root / pathlib.Path(file).name).write_bytes(data)
+              subprocess.run([sys.executable, '-I', '-B', str(root / 'reproduce-esbuild-go-12612.py'),
+                              str(root / 'go-12612-reproduction-plan.json')],
+                             cwd=root, env={'PATH': '/usr/bin:/bin'}, check=True, timeout=1000)

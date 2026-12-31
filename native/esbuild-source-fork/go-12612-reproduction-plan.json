@@ -1,0 +1,34 @@
+{
+  "outputs": {
+    "darwin/amd64": {
+      "bytes": 16371168,
+      "sha256": "67ac12b8ea71856e4cb3dfb3d1fcff4684bfa32df118b97260a100aeee607724"
+    },
+    "darwin/arm64": {
+      "bytes": 15084626,
+      "sha256": "f87151bd67eda2955c75bb477d127d5d6a56a94c10c0dd588e912b7f562184ee"
+    },
+    "linux/amd64": {
+      "bytes": 16089744,
+      "sha256": "dea23999b255bac8f7126cdad84cfeb369e3344c6aae43f1edf7f7bb3d282055"
+    },
+    "linux/arm64": {
+      "bytes": 14739117,
+      "sha256": "60f750915f83bdac1301ea25a9b10e2a878c854545b7776535df74de6a3ad3cc"
+    },
+    "windows/amd64": {
+      "bytes": 16193024,
+      "sha256": "d40e407d77657cf6c722248fc6e43339466a45d56020584cc0abc41894fec227"
+    },
+    "windows/arm64": {
+      "bytes": 14608896,
+      "sha256": "2a03e705825fe75b4c37d2f353ffb31b7868bbd6def68ea883fcceb272150df3"
+    }
+  },
+  "sdk_tools": {
+    "bin/go": "1ab3b2ed59d179838467f14adbbbb9d0a852b203653aead268356465c3d4039f",
+    "pkg/tool/linux_amd64/asm": "cb4db46653709a50471bae36a138072474946b3bfe368d9c234d34bfd4d44328",
+    "pkg/tool/linux_amd64/compile": "b4a8564fd701e5974dc7d9caf27f6aa2f22102c0f256c2eab7869f409983b50e",
+    "pkg/tool/linux_amd64/link": "70ef3588237a483723d7956a71cb0cb33054b85373c5717e2fd01e418194d89d"
+  }
+}
