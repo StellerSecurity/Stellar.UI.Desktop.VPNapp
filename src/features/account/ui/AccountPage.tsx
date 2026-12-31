@@ -22,7 +22,22 @@ export function AccountPage() {
     </div>)}
     {t(app.accountStatus === 'error' && !account && <div className="account-refresh-error"><button className="text-button" onClick={app.refreshAccount}>{t("Try again")}</button></div>)}
     {t(account && summary && <>
-      <div className="subscription-summary" aria-label={t(summary.title)}><div className="subscription-days" aria-hidden="true">{t(summary.remaining !== null ? <><strong>{t(summary.remaining)}</strong><span>{t("days")}</span></> : <Icon name="calendar" />)}</div><div className="subscription-copy"><span className="eyebrow">{t("SUBSCRIPTION")}</span><h3>{t(summary.title)}</h3><p>{t(summary.description)}</p></div>{t((summary.date || summary.expired) && <div className="renewal-date" data-expired={summary.expired}><span>{t(summary.expired ? "Expired" : "Access expires")}</span>{summary.date && <strong>{t(summary.date)}</strong>}</div>)}</div>
+      <div className="subscription-summary" aria-label={t(summary.title)}>
+        <div className="subscription-days" aria-hidden="true">
+          {summary.duration ? (
+            <><strong>{summary.duration.value}</strong><span>{summary.duration.unit}</span></>
+          ) : <Icon name="calendar" />}
+        </div>
+        <div className="subscription-copy">
+          <span className="eyebrow">{t("SUBSCRIPTION")}</span>
+          <h3>{t(summary.title)}</h3>
+          <p>{t(summary.description)}</p>
+        </div>
+        {(summary.date || summary.expired) && <div className="renewal-date" data-expired={summary.expired}>
+          <span>{t(summary.expired ? "Expired" : "Access expires")}</span>
+          {summary.date && <strong>{summary.date}</strong>}
+        </div>}
+      </div>
       {t(account.subscriptionState === 'unavailable' && <p className="account-data-message">{t("Couldn’t load your subscription.")}<button className="text-button" onClick={app.refreshAccount}>{t("Try again")}</button></p>)}
       <div className="account-actions"><button id="manage-plan" className="secondary-action" onClick={() => app.setDialog('plan')}><span><Icon name="calendar" /></span><span><strong>{t("Plan details")}</strong><small>{t("View your subscription")}</small></span><i>›</i></button><button id="use-activation-code" className="secondary-action" onClick={event => { event.currentTarget.focus(); app.setDialog('activation'); }}><span><Icon name="key" /></span><span><strong>{t("Use activation code")}</strong><small>{t("Add time with a code")}</small></span><i>›</i></button></div>
       {t(account.subscription && <div className="account-number"><div className="number-heading"><strong>{t("VPN account number")}</strong></div><div className="number-value"><button className="account-number-reveal" aria-label={t(shown ? 'Hide VPN account number' : 'Show VPN account number')} aria-pressed={shown} onClick={() => { setNumberAnimated(true); setShown(value => !value); }}><code key={shown ? 'revealed' : 'masked'} className={numberAnimated ? 'account-number-fade' : undefined}>{t(shown ? account.subscription.id : '•••• •••• •••• ••••')}</code></button><button className="text-button" onClick={() => copy(account.subscription!.id)}>{t("Copy")}</button></div></div>)}

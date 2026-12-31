@@ -10,7 +10,7 @@
     "Replace upstream binary discovery with exact local binary guard.",
     "Remove npm postinstall and optional platform binary dependencies.",
     "Keep public API and service protocol version 0.28.1.",
-    "Use a separately source-built Go 1.26.11/x/sys 0.44.0 runtime."
+    "Use a separately source-built Go 1.26.12/x/sys 0.44.0 runtime."
   ],
   "binary_files_committed": false,
   "source_fork": true

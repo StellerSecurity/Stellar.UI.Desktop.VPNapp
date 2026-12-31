@@ -3,58 +3,56 @@
   "purpose": "Build-time esbuild source fork only; not the VPN tunnel runtime or application-release approval.",
   "upstream": {
     "esbuild": "0.28.1",
-    "go": "1.26.11",
+    "go": "1.26.12",
     "golang.org/x/sys": "0.44.0"
   },
   "source_archives": {
-    "go_sha256": "d44101b0ff27ed2a4c75ad46c17b9c74359209e2eb2ca7c9df6cb4fdb68e1969",
+    "go_sha256": "7ba849c2d7d0c485c79be44670a3693106e6c16adb373d8d50f92f5bd1003c01",
     "esbuild_sha256": "96a3e9d485f33cefa1200dbed6a29787f7c7161b0bec4d42dd4b017c40cbc6b5",
     "x_sys_sha256": "f1fa1052808e6bd6eb9c5372c053b2370a582532fac5d6a4600e7a6fab190ff3"
   },
   "reproductions": {
-    "linux_ci": "https://github.com/StellerSecurity/Stellar.UI.Desktop.VPNapp/actions/runs/44007512257",
-    "darwin_arm64_sdk_sha256": "e3a42e67a7a8acf450ebada2b074c7ca863000ca514907b7185b45e8f5cdff57",
+    "linux_ci": "https://github.com/StellerSecurity/Stellar.UI.Desktop.VPNapp/actions/runs/52868486282",
+    "linux_amd64_sdk_sha256": "625e6b3f7170876645a980a9c5813c1bba8b3182ba2d06f002b8dcbb599b9f1f",
+    "darwin_arm64_sdk_sha256": "8b4ad658d0e26c675a8ea1577dd19720e0abaa71d1b74745fb780e271889674d",
     "all_six_cross_host_outputs_match": true,
-    "immutable_local_inputs_unchanged": 15874
+    "immutable_local_inputs_unchanged": 15892
   },
   "targets": {
     "darwin/arm64": {
       "filename": "esbuild-darwin-arm64",
-      "bytes": 15050370,
-      "sha256": "e1909408bf8cd939548394b9fafe3a99b0e5243bb97e976bf4f4b05f02a193f0"
+      "bytes": 15084626,
+      "sha256": "f87151bd67eda2955c75bb477d127d5d6a56a94c10c0dd588e912b7f562184ee"
     },
     "darwin/amd64": {
       "filename": "esbuild-darwin-amd64",
-      "bytes": 16341296,
-      "sha256": "daf459299ec172f189f3c13c8175f801ab5a9165c3b8b5b977fb6a4c299a711c"
-    },
-    "linux/amd64": {
-      "filename": "esbuild-linux-amd64",
-      "bytes": 16061047,
-      "sha256": "0ec4b4dc642d8786c75ea26419100ac291af95ab1b831e559d1ed62fa6b7cd96"
+      "bytes": 16371168,
+      "sha256": "67ac12b8ea71856e4cb3dfb3d1fcff4684bfa32df118b97260a100aeee607724"
     },
     "linux/arm64": {
       "filename": "esbuild-linux-arm64",
-      "bytes": 14665372,
-      "sha256": "8d6e5c08be0095413a2e2f68b216eb4fd054c4764d73991867e6a71e4479e0ee"
+      "bytes": 14739117,
+      "sha256": "60f750915f83bdac1301ea25a9b10e2a878c854545b7776535df74de6a3ad3cc"
     },
-    "windows/amd64": {
-      "filename": "esbuild-windows-amd64.exe",
-      "bytes": 16164864,
-      "sha256": "ef7c56fdd6e105da11c59b669eec487512261d50c0b549775df47fc9b64e6192"
+    "linux/amd64": {
+      "filename": "esbuild-linux-amd64",
+      "bytes": 16089744,
+      "sha256": "dea23999b255bac8f7126cdad84cfeb369e3344c6aae43f1edf7f7bb3d282055"
     },
     "windows/arm64": {
       "filename": "esbuild-windows-arm64.exe",
-      "bytes": 14583808,
-      "sha256": "41b1ef9793e27c48631fb4a17d0231e70ae0850c30c581421acd94ecc5ed2505"
+      "bytes": 14608896,
+      "sha256": "2a03e705825fe75b4c37d2f353ffb31b7868bbd6def68ea883fcceb272150df3"
+    },
+    "windows/amd64": {
+      "filename": "esbuild-windows-amd64.exe",
+      "bytes": 16193024,
+      "sha256": "d40e407d77657cf6c722248fc6e43339466a45d56020584cc0abc41894fec227"
     }
   },
   "probes": {
-    "linux_amd64": "29 actual API assertions with/without workers on original and exported copies; real frontend typecheck/build401modules, patched Vite7.3.8 and independently reviewed Rollup WASM test view.",
-    "darwin_arm64": "Apple code signature verification; exact version, fixed stdin minification and invalid-JS rejection; no input/output files or network requested.",
-    "other_targets": "Built and hash-compared only, not executed.",
-    "frontend_launcher": "https://github.com/StellerSecurity/Stellar.UI.Desktop.VPNapp/actions/runs/44011181093:3 fixed launch modes and5 rejection controls plus real production frontend build,919 immutable inputs and1944 tool source files unchanged.",
-    "metadata_lock_reproduction": "https://github.com/StellerSecurity/Stellar.UI.Desktop.VPNapp/actions/runs/44010767738:exact60record candidate lock reproduced from immutable3a4801a baseline,57 unrelated records unchanged."
+    "cross_host": "The exact six independently produced output hashes matched. No target was executed during the reproduction builds.",
+    "darwin_arm64_frontend": "After independent reproduction, the exact macOS compiler passed the reviewed frontend launcher and Vite built all 401 modules without network access. The six frontend output files matched the release manifest."
   },
   "provisioning": {
     "command": "python3 scripts/provision-reviewed-esbuild.py --source /absolute/path/to/reproduced-bundle",

@@ -11,8 +11,9 @@ export function SubscriptionShortcut() {
   useEffect(() => { const timer = setInterval(() => setNow(Date.now()), 60_000); return () => clearInterval(timer); }, []);
   const subscription = app.account ? describeSubscription(app.account, now, locale) : null;
   const denied = app.snapshot?.subscriptionAccess?.active === false;
-  const label = subscription?.expired ? t('Expired') : denied ? t('VPN subscription inactive') : subscription?.remaining !== null && subscription?.remaining !== undefined
-    ? `${subscription.remaining} ${t(subscription.remaining === 1 ? 'day' : 'days')}` : subscription ? t(subscription.title) : t('Account');
+  const label = subscription?.expired ? t('Expired')
+    : denied ? t('VPN subscription inactive')
+    : subscription?.duration?.label ?? (subscription ? t(subscription.title) : t('Account'));
   const warning = denied || subscriptionExpiring(app.account, now);
   return <button type="button" className="subscription-shortcut" onClick={() => app.setView('account')}
     data-warning={warning}
